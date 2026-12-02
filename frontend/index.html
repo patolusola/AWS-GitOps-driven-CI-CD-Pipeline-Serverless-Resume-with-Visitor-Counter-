@@ -4,116 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PAT | Cloud Engineering Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="PAT Olusola: AWS Cloud Engineer building serverless architectures, GitOps and CI/CD pipelines.">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+    <!-- Set theme before paint so there's no flash -->
+    <script>
+        (function () {
+            var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = t;
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav>
-        <div class="logo">PAT.</div>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="spotlight" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#hero" class="logo">P∆T<span class="blink">.</span></a>
         <div class="nav-links">
-            <a href="#hero">Home</a>
             <a href="#about">About</a>
+            <a href="#journey">Journey</a>
             <a href="#projects">Projects</a>
             <a href="#contact-form">Contact</a>
-            <button id="theme-toggle" class="theme-btn">☀️ Light Mode</button>
         </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle light and dark mode">
+            <span class="sun">☀️</span><span class="moon">🌙</span>
+        </button>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="hero">
-        <div class="hero-text">
-            <h1>Hi, I'm <span class="highlight">PAT.</span></h1>
-            <p>Cloud Engineer | AWS Architect | Technical Problem Solver</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">View My Work</a>
-                <!-- This line triggers the PDF download -->
-                <a href="PAT_Olusola_CV.pdf" target="_blank" rel="noopener" download class="btn outline-btn">📄 Download my CV</a>
+    <main id="main">
+        <!-- Hero -->
+        <header id="hero" class="hero">
+            <div class="hero-text">
+                <p class="eyebrow"><span class="dot"></span> Available for cloud roles</p>
+                <h1>Hi, I'm <span class="highlight">PAT.</span><br>
+                    I build <span class="rotator" id="rotator">serverless systems</span></h1>
+                <p class="tagline">Cloud Engineer · AWS Architect · Technical Problem Solver</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">View My Work →</a>
+                    <a href="PAT_Olusola_CV.pdf" target="_blank" rel="noopener" download class="btn outline-btn">📄 Download my CV</a>
+                </div>
+                <p class="hint">psst, the terminal is real. Type <kbd>help</kbd>.</p>
+            </div>
+
+            <!-- Interactive terminal -->
+            <div class="terminal" id="terminal" role="region" aria-label="Interactive terminal">
+                <div class="term-bar">
+                    <span></span><span></span><span></span>
+                    <p>pat@aws:~/portfolio</p>
+                </div>
+                <div class="term-body" id="term-body" aria-live="polite"></div>
+                <form class="term-input" id="term-form" autocomplete="off">
+                    <label for="term-cmd" class="prompt">$</label>
+                    <input id="term-cmd" type="text" spellcheck="false" aria-label="Terminal command" placeholder="type help">
+                </form>
+            </div>
+        </header>
+
+        <!-- Stack marquee -->
+        <div class="marquee" aria-label="Tech stack">
+            <div class="marquee-track">
+                <span>AWS</span><span>Terraform</span><span>Lambda</span><span>Docker</span><span>Kubernetes</span><span>Python</span><span>Linux</span><span>GitHub Actions</span><span>DynamoDB</span><span>API Gateway</span><span>CloudFront</span><span>S3</span>
+                <span aria-hidden="true">AWS</span><span aria-hidden="true">Terraform</span><span aria-hidden="true">Lambda</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kubernetes</span><span aria-hidden="true">Python</span><span aria-hidden="true">Linux</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">DynamoDB</span><span aria-hidden="true">API Gateway</span><span aria-hidden="true">CloudFront</span><span aria-hidden="true">S3</span>
             </div>
         </div>
-    </header>
 
-    <!-- About Me Section -->
-    <section id="about" class="about-section">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <p>I am an AWS Cloud Engineer, with speciality in building scalable, serverless architectures and automated CI/CD pipelines. I know how to use the Linux operating system proficiently, I have a strong foundation in AWS, Terraform, Docker, Kubernetes, and Python, I focus on provisioning secure and highly available infrastructure.</p>
-            <p>My professional journey is unique. My background spans from executing digital marketing campaigns, and website designs, to working in the entertainment industry as an artiste manager, A&R executive, and strategist - developing a rigorous, relentless work ethic. This combination means I approach technical engineering with exceptional attention to procedural accuracy, empathy for end-users, and a pragmatic, solution-oriented mindset.</p>
-            <p>Whether I am designing a GitOps pipeline or automating cloud processes, I am driven by a passion for continuous learning and delivering impactful digital solutions. I am confident in my abilities and expertise to deliver impactful results for a forward-thinking organization.</p>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Featured Projects</h2>
-        <div class="project-grid">
-            
-            <div class="project-card">
-                <h3><a href="https://d1mgg50yc8h5p3.cloudfront.net/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">Serverless Image Processing & AI Analysis Pipeline (Image Decompression)</a></h3>
-                <p>This project is a cloud-native, event-driven application designed to automatically process and analyse user-uploaded images. It leverages serverless architecture to perform real-time image resizing and integrates AI capabilities to extract meaningful insights such as object detection from images.</p>
-                <br>
-                <p>The system is built to demonstrate scalable, cost-efficient, and production-ready cloud engineering practices without the need for managing underlying servers.</p>
-                <div class="tags">
-                    <span>AWS S3, IAM + CloudFront</span><span>Lambda</span><span>Amazon Rekognition (AI)</span><span>Python</span><span>HTML, CSS, JavaScript</span><span>AWS API Gateway</span><span>AWS SQS (Simple Queue Service)</span>
+        <!-- About -->
+        <section id="about" class="about-section">
+            <h2 class="reveal"><span class="num">01.</span> About Me</h2>
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <p>I'm an <strong>AWS Cloud Engineer</strong> who specialises in building scalable, serverless architectures and automated CI/CD pipelines. I'm proficient with Linux and have a strong foundation in AWS, Terraform, Docker, Kubernetes and Python, with a focus on provisioning secure, highly available infrastructure.</p>
+                    <p>My background is a little unusual. I've run digital marketing campaigns and designed websites, and I've worked in the entertainment industry as an artiste manager, A&amp;R executive and strategist. That taught me a relentless work ethic, and I bring it to engineering: careful procedure, empathy for end-users and a practical, solution-first mindset.</p>
+                    <p>Whether I'm designing a GitOps pipeline or automating cloud processes, I'm driven by continuous learning and by shipping things that make a real difference.</p>
                 </div>
+                <ul class="stat-cards">
+                    <li class="stat reveal"><b>3</b><span>live serverless projects</span></li>
+                    <li class="stat reveal"><b>0</b><span>console clicks to deploy</span></li>
+                    <li class="stat reveal"><b>$0</b><span>idle cost, by design</span></li>
+                </ul>
             </div>
+        </section>
 
-            <div class="project-card">
-                <h3><a href="https://d32gzz129rujf1.cloudfront.net" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">Zero-Touch AWS GitOps & CI/CD Pipeline (Serverless Resume with a Visitor Counter)</a></h3>
-                <p>This project is a fully automated deployment pipeline that provisions a multi-environment serverless web application (Serverless Resume with a Visitor Counter) hosted on AWS serverless architecture using S3, Lambda, DynamoDB, and Terraform.</p>
-                <br>
-                <p>It features a public frontend with a dynamic API backend and I made use of Terraform for Infrastructure as Code (IaC) alongside Github actions for continuous integration and delivery, demonstrating a zero-console way to manage cloud infrastructure, test code and deploy application. It proves that I can connect critical cloud architecture components.</p>
-                <div class="tags">
-                    <span>AWS S3, IAM + CloudFront</span><span>DynamoDB</span><span>Terraform</span><span>GitHub Actions</span><span>Python</span><span>Lambda</span><span>HTML5, CSS3, JavaScript (Vanilla)</span><span>Amazon SES</span>
+        <!-- Journey -->
+        <section id="journey">
+            <h2 class="reveal"><span class="num">02.</span> The Plot Twist</h2>
+            <ol class="timeline">
+                <li class="reveal"><span class="t-icon">📣</span><div><h3>Digital Marketing &amp; Web Design</h3><p>Ran campaigns and built websites. Learned to think about the people on the other side of the screen.</p></div></li>
+                <li class="reveal"><span class="t-icon">🎧</span><div><h3>Music Industry: Artiste Manager, A&amp;R, Strategist</h3><p>High pressure, tight deadlines, zero room for sloppy execution. Built a relentless work ethic.</p></div></li>
+                <li class="reveal"><span class="t-icon">☁️</span><div><h3>AWS Cloud Engineer</h3><p>Now I bring that same discipline to infrastructure as code, pipelines and serverless systems.</p></div></li>
+            </ol>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="reveal"><span class="num">03.</span> Featured Projects</h2>
+            <div class="project-grid">
+
+                <article class="project-card reveal">
+                    <div class="card-top"><span class="badge live">● Live</span><span class="card-num">01</span></div>
+                    <h3><a href="https://d1mgg50yc8h5p3.cloudfront.net/" target="_blank" rel="noopener">Serverless Image Processing &amp; AI Analysis Pipeline <span class="arrow">↗</span></a></h3>
+                    <p>A cloud-native, event-driven app that automatically processes and analyses user-uploaded images. It resizes images in real time and uses AI to extract insights such as object detection.</p>
+                    <p>Built to show scalable, cost-efficient, production-ready cloud engineering with no servers to manage.</p>
+                    <div class="tags">
+                        <span>S3 + CloudFront</span><span>IAM</span><span>Lambda</span><span>Rekognition (AI)</span><span>Python</span><span>API Gateway</span><span>SQS</span><span>HTML/CSS/JS</span>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="card-top"><span class="badge live">● Live · you're on it</span><span class="card-num">02</span></div>
+                    <h3><a href="https://github.com/patolusola/AWS-GitOps-driven-CI-CD-Pipeline-Serverless-Resume-with-Visitor-Counter-" target="_blank" rel="noopener">Zero-Touch AWS GitOps &amp; CI/CD Pipeline <span class="arrow">↗</span></a></h3>
+                    <p>A fully automated pipeline that provisions this very site: a serverless resume with a visitor counter, running on S3, Lambda, DynamoDB and Terraform.</p>
+                    <p>Terraform handles infrastructure as code and GitHub Actions handles CI/CD, so infrastructure is managed, tested and deployed without touching the console.</p>
+                    <div class="tags">
+                        <span>S3 + CloudFront</span><span>DynamoDB</span><span>Terraform</span><span>GitHub Actions</span><span>Python</span><span>Lambda</span><span>Amazon SES</span>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="card-top"><span class="badge live">● Live</span><span class="card-num">03</span></div>
+                    <h3><a href="https://d1ue1aryz7nwkm.cloudfront.net/" target="_blank" rel="noopener">Serverless Volunteer &amp; Shift Management App <span class="arrow">↗</span></a></h3>
+                    <p>Health and social care organisations, like residential care homes and community outreach groups, often struggle to coordinate shift workers and volunteers.</p>
+                    <p>A serverless backend tracks availability and logs shift hours, so the organisation pays nothing while it sits idle overnight. A simple frontend lets staff add people and log shifts without a CLI.</p>
+                    <div class="tags">
+                        <span>S3 + CloudFront</span><span>Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>Terraform</span><span>GitHub Actions + OIDC</span>
+                    </div>
+                </article>
+
+                <article class="project-card reveal wip">
+                    <div class="card-top"><span class="badge building">◐ Building</span><span class="card-num">04</span></div>
+                    <h3>Automated Cloud Cost Guardrails &amp; Alerting</h3>
+                    <p>Plenty of charities hold back from the cloud because they're terrified of surprise bills.</p>
+                    <p>A Python Lambda regularly queries the AWS Cost Explorer API. If projected spend crosses a micro-budget (e.g. $15/month), Amazon SNS instantly alerts the team on Slack or email.</p>
+                    <div class="tags">
+                        <span>Cost Explorer API</span><span>Lambda</span><span>Amazon SNS</span><span>Python</span>
+                    </div>
+                    <div class="build-bar" aria-hidden="true"><i></i></div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact-form">
+            <h2 class="reveal"><span class="num">04.</span> Hit Me, Let's Work</h2>
+            <p class="contact-sub reveal">Got a role, a project or a cloud bill that scares you? Drop a message.</p>
+            <form id="portfolio-contact-form" class="contact-form reveal">
+                <div class="field">
+                    <input type="text" id="contact-name" placeholder=" " required>
+                    <label for="contact-name">Your Name</label>
                 </div>
-            </div>
-
-        </div><br>
-
-        <div class="project-grid">
-            
-            <div class="project-card">
-                <h3><a href="https://d1ue1aryz7nwkm.cloudfront.net/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">Serverless Volunteer & Shift Management Web App</a></h3>
-                <p>Most organisations within the health and social care sectors — such as those managing residential care homes or community outreach — struggle with coordinating shift workers and volunteers efficiently.</p>
-                <br>
-                <p>I created a serverless backend system using API Gateway, AWS Lambda (Python), and DynamoDB to track volunteer availability and log shift hours. By keeping it serverless, the organisation pays nothing when the system is idle overnight. I also created a frontend where new staff can be added, shifts can be logged manually and displayed immediately without having to use a CLI.</p>
-                <div class="tags">
-                    <span>AWS S3 + CloudFront</span><span>Lambda</span><span>AWS API Gateway</span><span>DynamoDB</span><span>HTML5, CSS3, Vanilla JavaScript</span><span>Terraform</span><span>GitHub Actions + AWS IAM OIDC</span>
+                <div class="field">
+                    <input type="email" id="contact-email" placeholder=" " required>
+                    <label for="contact-email">Your Email</label>
                 </div>
-            </div>
-
-            <div class="project-card">
-                <h3><a href="#" target="_blank" rel="noopener" style="text-decoration: none; color: inherit;">Automated Cloud Cost Guardrails & Alerting (WIP)</a></h3>
-                <p>A lot of charities hesitate to adopt cloud computing because they are terrified of accidental billing spikes.</p>
-                <br>
-                <p>I am writing a Python automation script that would be deployed on AWS Lambda with a job: to frequently query the AWS Cost Explorer API. If the projected spend exceeds a defined micro-budget (e.g., $15/month), the function uses Amazon SNS to immediately push an alert to the organisation's Slack channel or email.</p>
-                <div class="tags">
-                    <span>AWS Cost Explorer API</span><span>Lambda</span><span>Amazon SNS</span><span>Python</span>
+                <div class="field">
+                    <textarea id="contact-message" rows="5" placeholder=" " required></textarea>
+                    <label for="contact-message">Your Message</label>
                 </div>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Contact Form Section (Place right above <footer>) -->
-    <section id="contact-form">
-        <h2>Hit Me, Let's Work</h2>
-        <form id="portfolio-contact-form" class="contact-form">
-            <input type="text" id="contact-name" placeholder="Your Name" required>
-            <input type="email" id="contact-email" placeholder="Your Email" required>
-            <textarea id="contact-message" rows="5" placeholder="Your Message" required></textarea>
-            <button type="submit" id="submit-btn" class="btn">Send Message</button>
-            <p id="form-status" class="form-status"></p>
-        </form>
-    </section>
+                <button type="submit" id="submit-btn" class="btn">Send Message 🚀</button>
+                <p id="form-status" class="form-status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
 
     <!-- Footer & Visitor Counter -->
     <footer id="contact">
         <div class="counter-box">
-            <p>Page Views: <span id="visitor-count" class="highlight">Loading...</span></p>
+            <p class="metric-label">📈 Live metric · DynamoDB</p>
+            <p class="metric">You're visitor <span class="hash">#</span><span id="visitor-count" class="highlight">…</span></p>
         </div>
-        <p>Connect with me on <a href="https://www.linkedin.com/in/patolusola/" target="_blank" rel="noopener" >LinkedIn</a> or <a href="https://github.com/patolusola" target="_blank" rel="noopener" >GitHub</a></p>
+        <p>Connect with me on <a href="https://www.linkedin.com/in/patolusola/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://github.com/patolusola" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="tiny">Deployed with Terraform + GitHub Actions. No servers were harmed.</p>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4" defer></script>
 </body>
 </html>
